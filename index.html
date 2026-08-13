@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Project: Responsive Gallery</title>
+  <style>
+    /* ===================================================
+       1. BASE STYLES / MOBILE VIEW (Mặc định cho màn hình nhỏ)
+       =================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #f4f4f9;
+      color: #333;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding: 15px;
+      background-color: #0056b3;
+      color: #ffffff;
+      border-radius: 8px;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    /* Layout 1 cột cho Mobile */
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #222;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+
+    /* ===================================================
+       2. 1ST MEDIA QUERY: TABLET VIEW (min-width: 768px)
+       Hiển thị dạng lưới 2 cột
+       =================================================== */
+    @media screen and (min-width: 768px) {
+      .gallery {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .card {
+        width: 48%; /* 2 cột */
+      }
+    }
+
+
+    /* ===================================================
+       3. 2ND MEDIA QUERY: DESKTOP VIEW (min-width: 1024px)
+       Hiển thị dạng lưới 3 cột & hiệu ứng hover
+       =================================================== */
+    @media screen and (min-width: 1024px) {
+      .card {
+        width: 31%; /* 3 cột */
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        transition: transform 0.3s ease;
+        border-color: #0056b3;
+      }
+    }
+
+
+    /* ===================================================
+       4. 3RD MEDIA QUERY: ACCESSIBILITY (prefers-reduced-motion)
+       Tắt các hiệu ứng chuyển động nếu người dùng bật cài đặt giảm chuyển động
+       =================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      .card:hover {
+        transform: none;
+        transition: none;
+      }
+    }
+
+
+    /* ===================================================
+       5. 4TH MEDIA QUERY: ORIENTATION (landscape)
+       Tối ưu giao diện khi xoay ngang màn hình
+       =================================================== */
+    @media screen and (orientation: landscape) {
+      header {
+        background-color: #1b4332; /* Đổi màu header sang xanh lá sẫm khi xoay ngang */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Responsive Nature Gallery</h1>
+  </header>
+
+  <main>
+    <div class="gallery">
+      <!-- Image 1 -->
+      <div class="card">
+        <img src="https://picsum.photos/id/1018/600/400" alt="Majestic mountains illuminated by morning sunlight">
+        <p>Morning Mountain Horizon</p>
+      </div>
+
+      <!-- Image 2 -->
+      <div class="card">
+        <img src="https://picsum.photos/id/1015/600/400" alt="Clear blue ocean wave hitting coastal rocks">
+        <p>Coastal Ocean Waves</p>
+      </div>
+
+      <!-- Image 3 -->
+      <div class="card">
+        <img src="https://picsum.photos/id/1025/600/400" alt="Autumn forest path filled with red and orange fallen leaves">
+        <p>Autumn Forest Walk</p>
+      </div>
+
+      <!-- Image 4 -->
+      <div class="card">
+        <img src="https://picsum.photos/id/1036/600/400" alt="Misty mountain ridge sticking out above dense white clouds">
+        <p>Foggy Mountain Peak</p>
+      </div>
+
+      <!-- Image 5 -->
+      <div class="card">
+        <img src="https://picsum.photos/id/1039/600/400" alt="Snow-covered pine trees in a quiet winter valley">
+        <p>Winter Pine Valley</p>
+      </div>
+
+      <!-- Image 6 -->
+      <div class="card">
+        <img src="https://picsum.photos/id/1043/600/400" alt="Waterfall flowing steadily through a lush tropical rainforest">
+        <p>Rainforest Waterfall</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; Responsive Web Design Final Project</p>
+  </footer>
+
+</body>
+</html>
